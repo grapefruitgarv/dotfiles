@@ -350,3 +350,11 @@ function reqdump() {
 function postfiledumphere() {
     docker run --rm -it -p80:3000 -v "${PWD}:/data" rflathers/postfiledump
 }
+
+# Apply a BoxingProto update zip (defaults to the newest zip in ~/Downloads)
+bpup() {
+    local repo=~/Documents/Coding/iOS_projs/OpenClawProjs/BoxingProto
+    local zip="${1:-$(command ls -t ~/Downloads/*.zip | head -1)}"
+    echo "Applying: $zip"
+    unzip -o "$zip" -d "$repo" && git -C "$repo" status --short
+}

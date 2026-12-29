@@ -153,8 +153,7 @@ zi light-mode for \
   z-shell/z-a-meta-plugins \
   @annexes @zunit
 
-zi has'zoxide' wait lucid for \
-  z-shell/zsh-zoxide
+eval "$(zoxide init zsh)"
 
 source $(dirname $(gem which colorls))/tab_complete.sh
 
